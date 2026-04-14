@@ -1,0 +1,199 @@
+<div class="min-h-screen bg-gray-50 py-6 px-4">
+  <div class="max-w-4xl mx-auto bg-white shadow-lg">
+    <!-- Header -->
+    <div class="border-b-4 border-blue-600 p-6">
+      <div class="flex justify-between items-start">
+        <div>
+          <h1 class="cabinet-name">{{invoice.cabinet.name}}</h1>
+          <p class="cabinet-info">{{invoice.cabinet.address}}</p>
+          <p class="cabinet-info">{{invoice.cabinet.city}}</p>
+          <p class="cabinet-info">Tel: {{invoice.cabinet.phone}}</p>
+          <p class="cabinet-info">Email: {{invoice.cabinet.email}}</p>
+          <p class="cabinet-info mt-1">SIRET: {{invoice.cabinet.siret}}</p>
+          <p class="cabinet-info italic mt-1">Assistant: {{invoice.cabinet.assistant}}</p>
+        </div>
+        <div class="text-right">
+          <div class="invoice-badge">
+            <h2 class="invoice-badge-text">INVOICE</h2>
+          </div>
+          <p class="invoice-number">No. {{invoice.number}}</p>
+          <p class="invoice-date">Date: {{invoice.date}}</p>
+          <p class="invoice-date">Time: {{invoice.consultationTime}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patient and Doctor Information -->
+    <div class="info-section">
+      <div>
+        <h3 class="section-title">Patient Information</h3>
+        <p class="patient-name">{{invoice.patient.firstName}} {{invoice.patient.lastName}}</p>
+        <p class="patient-info">Born: {{invoice.patient.birthDate}}</p>
+        <p class="patient-info">{{invoice.patient.address}}</p>
+        <p class="patient-info">{{invoice.patient.city}}</p>
+        <p class="patient-info">Tel: {{invoice.patient.phone}}</p>
+        <p class="patient-info mt-1">SSN: {{invoice.patient.socialSecurityNumber}}</p>
+        <p class="patient-info">{{invoice.patient.insurance}}</p>
+      </div>
+      <div>
+        <h3 class="section-title">Healthcare Provider</h3>
+        <p class="doctor-name">{{invoice.doctor.name}}</p>
+        <p class="doctor-info">{{invoice.doctor.specialty}}</p>
+        <p class="doctor-info">{{invoice.doctor.conventionSector}}</p>
+        <p class="doctor-info">{{invoice.doctor.rpps}}</p>
+        <div *ngIf="invoice.notes" class="notes-box">
+          <p class="notes-text">
+            <span class="font-medium">Note: </span>{{invoice.notes}}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Table -->
+    <div class="services-section">
+      <h3 class="section-title">Medical Services Details</h3>
+      <table class="services-table">
+        <thead>
+          <tr class="table-header">
+            <th class="table-header-cell">Code</th>
+            <th class="table-header-cell">Description</th>
+            <th class="table-header-cell text-center">Qty</th>
+            <th class="table-header-cell text-right">Unit Price</th>
+            <th class="table-header-cell text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let service of invoice.services" class="table-row">
+            <td class="table-cell">{{service.code}}</td>
+            <td class="table-cell">{{service.description}}</td>
+            <td class="table-cell text-center">{{service.quantity}}</td>
+            <td class="table-cell text-right">{{service.unitPrice | number:'1.2-2'}} €</td>
+            <td class="table-cell text-right">{{(service.unitPrice * service.quantity) | number:'1.2-2'}} €</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Totals and Reimbursements -->
+      <div class="totals-section">
+        <div class="totals-box">
+          <div class="total-line">
+            <span class="total-label">Subtotal:</span>
+            <span class="total-value">{{subtotal | number:'1.2-2'}} €</span>
+          </div>
+          <div *ngIf="invoice.vatRate > 0" class="total-line">
+            <span class="total-label">VAT ({{(invoice.vatRate * 100) | number:'0'}}%):</span>
+            <span class="total-value">{{vatAmount | number:'1.2-2'}} €</span>
+          </div>
+          <div class="total-line-highlight">
+            <span class="total-label-bold">Total to pay:</span>
+            <span class="total-value-bold">{{total | number:'1.2-2'}} €</span>
+          </div>
+
+          <!-- Reimbursement Details -->
+          <div class="reimbursement-section">
+            <p class="reimbursement-title">Estimated Reimbursements:</p>
+            <div class="reimbursement-line">
+              <span class="reimbursement-label">Social Security (70%):</span>
+              <span class="reimbursement-value">{{invoice.socialSecurityPart | number:'1.2-2'}} €</span>
+            </div>
+            <div class="reimbursement-line border-bottom">
+              <span class="reimbursement-label">Insurance:</span>
+              <span class="reimbursement-value">{{invoice.insurancePart | number:'1.2-2'}} €</span>
+            </div>
+            <div class="reimbursement-line">
+              <span class="reimbursement-label">Patient out-of-pocket:</span>
+              <span class="reimbursement-value">{{patientRemaining | number:'1.2-2'}} €</span>
+            </div>
+          </div>
+
+          <!-- Payment Made -->
+          <div class="payment-section">
+            <p class="payment-title">Payment Made</p>
+            <div class="payment-line">
+              <span class="payment-label">Payment method:</span>
+              <span class="payment-value">{{invoice.payment.method}}</span>
+            </div>
+            <div class="payment-line">
+              <span class="payment-label">Transaction No.:</span>
+              <span class="payment-value">{{invoice.payment.transactionNumber}}</span>
+            </div>
+            <div class="payment-line">
+              <span class="payment-label">Payment date:</span>
+              <span class="payment-value">{{invoice.payment.paymentDate}}</span>
+            </div>
+            <div class="payment-line-border">
+              <span class="payment-label">Amount paid:</span>
+              <span class="payment-value">{{invoice.payment.amountPaid | number:'1.2-2'}} €</span>
+            </div>
+            <div class="payment-line-highlight">
+              <span class="payment-label-bold">Remaining balance:</span>
+              <span [class]="remainingToPay > 0 ? 'payment-value-red' : 'payment-value-green'">
+                {{remainingToPay | number:'1.2-2'}} €
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Information -->
+    <div class="info-payment-section">
+      <div class="info-payment-box">
+        <h3 class="info-payment-title">Important Information</h3>
+        <div class="info-payment-grid">
+          <div>
+            <p class="info-payment-subtitle">Accepted payment methods:</p>
+            <ul class="info-payment-list">
+              <li>Health Insurance Card</li>
+              <li>Credit Card</li>
+              <li>Check</li>
+              <li>Cash</li>
+            </ul>
+          </div>
+          <div>
+            <p class="info-payment-subtitle">Documents to keep:</p>
+            <p class="info-payment-text">
+              This invoice and the treatment form must be sent to your insurance company for complementary reimbursement.
+            </p>
+          </div>
+        </div>
+        <div *ngIf="remainingToPay > 0" class="alert-box alert-box-red">
+          <p class="alert-text">
+            <span class="font-medium">Attention: </span>
+            A balance of {{remainingToPay | number:'1.2-2'}} € remains due. Payment deadline: {{invoice.dueDate}}
+          </p>
+        </div>
+        <div *ngIf="remainingToPay === 0" class="alert-box alert-box-green">
+          <p class="alert-text">
+            <span class="font-medium">Invoice paid</span> - Thank you for your payment
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p class="footer-text">
+        {{invoice.cabinet.name}} - {{invoice.cabinet.address}}, {{invoice.cabinet.city}}
+      </p>
+      <p class="footer-text">
+        Tel: {{invoice.cabinet.phone}} - Email: {{invoice.cabinet.email}}
+      </p>
+      <p class="footer-text">
+        SIRET: {{invoice.cabinet.siret}}
+      </p>
+      <p class="footer-text italic mt-1">
+        Office managed by {{invoice.cabinet.assistant}}
+      </p>
+      <p class="footer-text-small">
+        Invoice issued in accordance with French regulations - Original document
+      </p>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button (click)="print()" class="btn-print">Print</button>
+    <button (click)="downloadPDF()" class="btn-pdf">Download PDF</button>
+  </div>
+</div>

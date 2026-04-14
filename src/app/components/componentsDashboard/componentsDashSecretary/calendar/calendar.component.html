@@ -1,0 +1,63 @@
+<div class="appointments-container">
+  <div class="appointments-main">
+    <app-top-bar
+      [currentView]="currentView"
+      [selectedStaff]="selectedStaff"
+      [selectedStatus]="selectedStatus"
+      (viewChange)="onViewChange($event)"
+      (staffChange)="onStaffChange($event)"
+      (statusChange)="onStatusFilterChange($event)"
+      (newAppointment)="onNewAppointment()">
+    </app-top-bar>
+
+    <div class="appointments-content">
+      <div class="appointments-view">
+        <!-- Calendar View -->
+        @if (currentView === 'calendar') {
+          <app-weekly-calendar
+            [appointments]="filteredAppointments"
+            [currentWeek]="currentWeek"
+            (appointmentClick)="onAppointmentClick($event)"
+            (weekChange)="onWeekChange($event)">
+          </app-weekly-calendar>
+        }
+        
+        <!-- List View -->
+        @else if (currentView === 'list') {
+          <app-appointment-list
+            [appointments]="filteredAppointments"
+            (appointmentClick)="onAppointmentClick($event)">
+          </app-appointment-list>
+        }
+        
+        <!-- Pending Requests View -->
+        @else {
+          <app-pending-requests
+            [appointments]="appointments"
+            (appointmentClick)="onAppointmentClick($event)"
+            (approve)="onApproveRequest($event)"
+            (reject)="onRejectRequest($event)">
+          </app-pending-requests>
+        }
+      </div>
+
+      <!-- Sidebar - Hidden in list view for more space -->
+      @if (currentView !== 'list') {
+        <div class="appointments-sidebar">
+          <app-todays-overview [appointments]="appointments"></app-todays-overview>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (isModalOpen && selectedAppointment) {
+    <app-appointment-modal
+      [appointment]="selectedAppointment"
+      [isOpen]="isModalOpen"
+      (close)="closeModal()"
+      (statusChange)="onStatusChange($event.id, $event.status)"
+      (notesChange)="onNotesChange($event.id, $event.notes)"
+      (delete)="onDeleteAppointment($event)">
+    </app-appointment-modal>
+  }
+</div>

@@ -1,0 +1,63 @@
+<div class="patient-details">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h2>{{ patient.name }}</h2>
+        <p>{{ patient.age }} years</p>
+      </div>
+
+      <span class="badge" [ngClass]="getRiskClass(patient.risk)">
+        Risk {{ patient.risk }}
+      </span>
+    </div>
+
+    <!-- Cards avec couleurs -->
+    <div class="grid">
+
+      <!-- Phone - Carte Bleue -->
+      <div class="card card-phone">
+        <p class="label">Phone</p>
+        <p class="value">{{ patient.phone }}</p>
+      </div>
+
+      <!-- Blood Type - Carte Violette -->
+      <div class="card card-blood">
+        <p class="label">Blood Type</p>
+        <p class="value">{{ patient.bloodType }}</p>
+      </div>
+
+      <!-- Chronic Disease - Carte Teal -->
+      <div class="card card-disease full">
+        <p class="label">Chronic Disease</p>
+        <p class="value">{{ patient.chronicDisease || 'None' }}</p>
+      </div>
+
+      <!-- Last Visit - Carte Ambre -->
+      <div class="card card-visit">
+        <p class="label">Last Visit</p>
+        <p class="value">{{ formatDate(patient.lastVisit) }}</p>
+      </div>
+
+      <!-- Next Appointment - Carte Rose -->
+      <div class="card card-appointment">
+        <p class="label">Next Appointment</p>
+        <p class="value">{{ formatDate(patient.nextAppointment) }}</p>
+      </div>
+
+    </div>
+
+    <!-- Warning -->
+    <div *ngIf="patient.risk === 'High'" class="warning">
+      ⚠️ High risk patient — regular follow-up required
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn-outline" (click)="onClose()">Close</button>
+      <button class="btn-primary" (click)="onEdit()">Edit</button>
+    </div>
+
+  </div>
+</div>

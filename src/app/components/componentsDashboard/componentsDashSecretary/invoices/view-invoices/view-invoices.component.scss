@@ -1,0 +1,531 @@
+// Variables
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+$blue-50: #eff6ff;
+$blue-600: #2563eb;
+$blue-900: #1e3a8a;
+$green-50: #f0fdf4;
+$green-100: #dcfce7;
+$green-600: #16a34a;
+$green-800: #166534;
+$yellow-50: #fefce8;
+$yellow-400: #fbbf24;
+$red-50: #fef2f2;
+$red-500: #ef4444;
+$red-600: #dc2626;
+$red-800: #991b1b;
+$white: #ffffff;
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.bg-gray-50 {
+  background-color: $gray-50;
+}
+
+.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.max-w-4xl {
+  max-width: 56rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bg-white {
+  background-color: $white;
+}
+
+.shadow-lg {
+  box-shadow: $shadow-lg;
+}
+
+// Header
+.border-b-4 {
+  border-bottom-width: 4px;
+}
+
+.border-blue-600 {
+  border-color: $blue-600;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.cabinet-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $blue-900;
+  margin-bottom: 0.25rem;
+}
+
+.cabinet-info {
+  font-size: 0.75rem;
+  color: $gray-600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.invoice-badge {
+  background-color: $blue-600;
+  color: $white;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.invoice-badge-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $white;
+  margin: 0;
+}
+
+.invoice-number {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $gray-700;
+  margin: 0;
+}
+
+.invoice-date {
+  font-size: 0.75rem;
+  color: $gray-600;
+  margin: 0;
+}
+
+// Info section
+.info-section {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  border-bottom: 1px solid $gray-200;
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $gray-800;
+  margin-bottom: 0.5rem;
+}
+
+.patient-name, .doctor-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $gray-700;
+  margin: 0;
+}
+
+.patient-info, .doctor-info {
+  font-size: 0.75rem;
+  color: $gray-600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notes-box {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background-color: $yellow-50;
+  border-left-width: 4px;
+  border-left-color: $yellow-400;
+}
+
+.notes-text {
+  font-size: 0.75rem;
+  color: $gray-700;
+  margin: 0;
+}
+
+// Services section
+.services-section {
+  padding: 1.5rem;
+}
+
+.services-table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.table-header {
+  border-bottom-width: 2px;
+  border-bottom-color: $gray-300;
+}
+
+.table-header-cell {
+  text-align: left;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-700;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.table-row {
+  border-bottom-width: 1px;
+  border-bottom-color: $gray-200;
+}
+
+.table-cell {
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  color: $gray-800;
+}
+
+// Totals
+.totals-section {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.totals-box {
+  width: 20rem;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid $gray-200;
+}
+
+.total-label {
+  font-size: 0.75rem;
+  color: $gray-700;
+}
+
+.total-value {
+  font-size: 0.75rem;
+  color: $gray-800;
+}
+
+.total-line-highlight {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background-color: $blue-50;
+  margin-top: 0.25rem;
+}
+
+.total-label-bold {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $gray-900;
+}
+
+.total-value-bold {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $gray-900;
+}
+
+// Reimbursements
+.reimbursement-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top-width: 2px;
+  border-top-color: $gray-300;
+}
+
+.reimbursement-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $gray-700;
+  margin-bottom: 0.5rem;
+}
+
+.reimbursement-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.border-bottom {
+  border-bottom: 1px solid $gray-200;
+  padding-bottom: 0.5rem;
+}
+
+.reimbursement-label {
+  font-size: 0.75rem;
+  color: $gray-600;
+}
+
+.reimbursement-value {
+  font-size: 0.75rem;
+  color: $gray-700;
+}
+
+// Payment
+.payment-section {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background-color: $green-50;
+}
+
+.payment-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-800;
+  margin-bottom: 0.5rem;
+}
+
+.payment-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.125rem 0;
+}
+
+.payment-line-border {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  margin-top: 0.5rem;
+  border-top: 1px solid $green-100;
+}
+
+.payment-line-highlight {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background-color: $white;
+  margin-top: 0.25rem;
+}
+
+.payment-label {
+  font-size: 0.75rem;
+  color: $gray-600;
+}
+
+.payment-label-bold {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $gray-700;
+}
+
+.payment-value {
+  font-size: 0.75rem;
+  color: $gray-800;
+}
+
+.payment-value-red {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $red-600;
+}
+
+.payment-value-green {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $green-600;
+}
+
+// Payment info
+.info-payment-section {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.info-payment-box {
+  background-color: $blue-50;
+  padding: 1rem;
+  border-left-width: 4px;
+  border-left-color: $blue-600;
+}
+
+.info-payment-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-800;
+  margin-bottom: 0.5rem;
+}
+
+.info-payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.info-payment-subtitle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $gray-700;
+  margin-bottom: 0.25rem;
+}
+
+.info-payment-list {
+  font-size: 0.75rem;
+  color: $gray-600;
+  margin-left: 0.75rem;
+}
+
+.info-payment-text {
+  font-size: 0.75rem;
+  color: $gray-600;
+  margin: 0;
+}
+
+.alert-box {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border-left-width: 4px;
+}
+
+.alert-box-red {
+  background-color: $red-50;
+  border-left-color: $red-500;
+}
+
+.alert-box-green {
+  background-color: $green-50;
+  border-left-color: $green-600;
+}
+
+.alert-text {
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.alert-box-red .alert-text {
+  color: $red-800;
+}
+
+.alert-box-green .alert-text {
+  color: $green-800;
+}
+
+// Footer
+.footer {
+  background-color: $gray-100;
+  padding: 1rem;
+  text-align: center;
+  border-top: 1px solid $gray-200;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: $gray-600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.footer-text-small {
+  font-size: 0.7rem;
+  color: $gray-500;
+  margin-top: 0.25rem;
+}
+
+// Action buttons
+.action-buttons {
+  max-width: 56rem;
+  margin: 1rem auto 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0 1rem;
+}
+
+.btn-print {
+  background-color: $blue-600;
+  color: $white;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #1d4ed8;
+  }
+}
+
+.btn-pdf {
+  background-color: $green-600;
+  color: $white;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #15803d;
+  }
+}
+
+// Utilities
+.italic {
+  font-style: italic;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .info-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .info-payment-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .totals-section {
+    justify-content: center;
+  }
+
+  .totals-box {
+    width: 100%;
+  }
+}

@@ -1,0 +1,40 @@
+<div class="top-bar">
+  <div class="top-bar__left">
+    
+    <div class="view-toggle">
+      <button 
+        [class.active]="currentView === 'calendar'"
+        (click)="onViewChange('calendar')">
+        Calendar View
+      </button>
+      <button 
+        [class.active]="currentView === 'list'"
+        (click)="onViewChange('list')">
+        List View
+      </button>
+      <button 
+        [class.active]="currentView === 'pending'"
+        (click)="onViewChange('pending')">
+        Pending Requests
+      </button>
+    </div>
+
+    @if (currentView === 'calendar') {
+      <div class="status-filters">
+        @for (status of statusOptions; track status.value) {
+          <button 
+            [class.active]="selectedStatus === status.value"
+            [class]="'status-filter ' + status.color"
+            (click)="onStatusChange(status.value)">
+            {{status.label}}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <button class="new-appointment-btn" (click)="onNewAppointment()">
+    <lucide-angular name="plus" [size]="16"></lucide-angular>
+    New Appointment
+  </button>
+</div>

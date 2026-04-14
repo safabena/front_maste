@@ -1,0 +1,75 @@
+<div class="records-container">
+  <div class="page-header">
+    <div class="title-section">
+      <h4><i class="ri-folder-shared-line me-2"></i>Medical Records Directory</h4>
+      <p class="text-muted">Manage and access patient clinical histories</p>
+    </div>
+    <div class="action-bar">
+      <div class="search-wrapper">
+        <i class="ri-search-2-line"></i>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search by Name or CIN...">
+      </div>
+      <button class="btn-new-record" routerLink="/MedRecords/create">
+        <i class="ri-add-line"></i> New Record
+      </button>
+    </div>
+  </div>
+
+  <div class="record-card">
+    <table class="medical-table">
+      <thead>
+        <tr>
+          <th>Patient & CIN</th>
+          <th>Blood Group</th>
+          <th>Last Vitals (BP)</th>
+          <th>Chronic Conditions</th>
+          <th>Last Update</th>
+          <th>Health Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of filteredRecords">
+          <td>
+            <div class="patient-info">
+              <span class="name">{{ record.patientName }}</span>
+              <span class="cin">CIN: {{ record.cin }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="blood-badge" [ngClass]="getBloodGroupClass(record.bloodGroup)">
+              {{ record.bloodGroup }}
+            </span>
+          </td>
+          <td>
+            <div class="vital-tag">
+              <i class="ri-pulse-fill"></i> {{ record.lastBP }}
+            </div>
+          </td>
+          <td>
+            <div class="condition-list">
+              <span *ngFor="let cond of record.chronicConditions" class="cond-tag">{{ cond }}</span>
+              <span *ngIf="record.chronicConditions.length === 0" class="text-muted small">None</span>
+            </div>
+          </td>
+          <td>{{ record.lastVisit | date:'dd MMM, yyyy' }}</td>
+          <td>
+            <span class="status-pill" [attr.data-status]="record.status">
+              {{ record.status }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="btn-action view" title="View Full History"><i class="ri-eye-fill"></i></button>
+            <button class="btn-action edit" title="Update Record"><i class="ri-edit-box-line"></i></button>
+            <button class="btn-action print" title="Print Summary"><i class="ri-printer-line"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="filteredRecords.length === 0" class="no-data">
+      <i class="ri-folder-warning-line"></i>
+      <p>No medical records found for "{{ searchTerm }}"</p>
+    </div>
+  </div>
+</div>

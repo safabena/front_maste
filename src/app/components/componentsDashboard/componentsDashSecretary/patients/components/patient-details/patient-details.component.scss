@@ -1,0 +1,288 @@
+.patient-details {
+  font-family: system-ui, -apple-system, 'Inter', 'Segoe UI', sans-serif;
+  
+  .container {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(15, 34, 58, 0.08);
+    border: 1px solid #eef2f6;
+  }
+
+  // Header
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eef2f6;
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a2c3e;
+      margin: 0 0 0.25rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      font-size: 0.875rem;
+      color: #6c7a8e;
+      margin: 0;
+    }
+  }
+
+  // Badge de risque
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .risk-low {
+    background-color: rgba(25, 135, 84, 0.12);
+    color: #198754;
+  }
+
+  .risk-medium {
+    background-color: rgba(245, 166, 35, 0.15);
+    color: #c27a08;
+  }
+
+  .risk-high {
+    background-color: rgba(220, 53, 69, 0.12);
+    color: #dc3545;
+  }
+
+  // Grid layout
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  // Cards avec couleurs
+  .card {
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: all 0.15s ease;
+
+    &.full {
+      grid-column: span 2;
+    }
+
+    .label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .value {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      margin: 0;
+      word-break: break-word;
+    }
+  }
+
+  // Carte Phone - Bleu
+  .card-phone {
+    background: linear-gradient(135deg, rgba(44, 123, 229, 0.08) 0%, rgba(44, 123, 229, 0.04) 100%);
+    border: 1px solid rgba(44, 123, 229, 0.2);
+    
+    .label {
+      color: #2c7be5;
+    }
+    
+    .value {
+      color: #1e5fc7;
+    }
+  }
+
+  // Carte Blood Type - Violet
+  .card-blood {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0.04) 100%);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    
+    .label {
+      color: #7c3aed;
+    }
+    
+    .value {
+      color: #6d28d9;
+    }
+  }
+
+  // Carte Chronic Disease - Teal
+  .card-disease {
+    background: linear-gradient(135deg, rgba(0, 184, 169, 0.08) 0%, rgba(0, 184, 169, 0.04) 100%);
+    border: 1px solid rgba(0, 184, 169, 0.2);
+    
+    .label {
+      color: #00b8a9;
+    }
+    
+    .value {
+      color: #009688;
+    }
+  }
+
+  // Carte Last Visit - Ambre
+  .card-visit {
+    background: linear-gradient(135deg, rgba(245, 166, 35, 0.08) 0%, rgba(245, 166, 35, 0.04) 100%);
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    
+    .label {
+      color: #f5a623;
+    }
+    
+    .value {
+      color: #d97706;
+    }
+  }
+
+  // Carte Next Appointment - Rose
+  .card-appointment {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(236, 72, 153, 0.04) 100%);
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    
+    .label {
+      color: #ec4899;
+    }
+    
+    .value {
+      color: #db2777;
+    }
+  }
+
+  // Warning message
+  .warning {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.08) 0%, rgba(220, 53, 69, 0.04) 100%);
+    border-left: 3px solid #dc3545;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8125rem;
+    color: #dc3545;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  // Actions buttons
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eef2f6;
+  }
+
+  .btn-outline {
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    color: #6c7a8e;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: #1a2c3e;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(44, 123, 229, 0.45);
+      outline-offset: 2px;
+    }
+  }
+
+  .btn-primary {
+    padding: 0.5rem 1rem;
+    background-color: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: #1e68d4;
+      transform: translateY(-1px);
+      box-shadow: 0 0.25rem 0.5rem rgba(44, 123, 229, 0.25);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(44, 123, 229, 0.45);
+      outline-offset: 2px;
+    }
+  }
+
+  // Responsive
+  @media (max-width: 639.98px) {
+    .container {
+      padding: 1rem;
+    }
+
+    .header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+
+      h2 {
+        font-size: 1.25rem;
+      }
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .card {
+      &.full {
+        grid-column: span 1;
+      }
+    }
+
+    .actions {
+      flex-direction: column-reverse;
+
+      .btn-outline,
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .warning {
+      font-size: 0.75rem;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 768px) {
+    .grid {
+      gap: 0.75rem;
+    }
+
+    .card {
+      .value {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}

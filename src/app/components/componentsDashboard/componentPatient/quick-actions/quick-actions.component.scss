@@ -1,0 +1,196 @@
+// ===============================================
+// QUICK ACTIONS CARD - Style cohérent avec apt-card
+// ===============================================
+
+$color-primary: #3B82F6;
+$color-primary-dark: #2563EB;
+
+$color-bg-card: #FFFFFF;
+$color-bg-item: #F8FAFC;
+$color-text-primary: #0F172A;
+$color-text-secondary: #475569;
+$color-text-muted: #94A3B8;
+$color-border: rgba(0, 0, 0, 0.06);
+
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+$radius-sm: 8px;
+$radius-md: 12px;
+$transition-fast: 150ms ease;
+
+// ===============================================
+// MAIN CARD
+// ===============================================
+.qa-card {
+  background: $color-bg-card;
+  border-radius: 28px;           // ✅ même que apt-card
+  padding: 28px 32px;            // ✅ même que apt-card
+  border: 1px solid $color-border;
+  box-shadow: $shadow-lg;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  height: fit-content;
+  position: relative;
+  overflow: hidden;
+
+  // ✅ même subtle gradient que apt-card
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba($color-primary, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+}
+
+// ===============================================
+// HEADER LABEL
+// ===============================================
+.qa-card__label {
+  font-size: 18px;
+  font-weight: 700;
+  color: $color-text-primary;
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+// ===============================================
+// GRID 2x2
+// ===============================================
+.qa-card__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;                     // ✅ même gap que apt-timeline
+  position: relative;
+  z-index: 1;
+}
+
+// ===============================================
+// QUICK ACTION ITEM
+// ===============================================
+.qa-item {
+  background: $color-bg-item;    
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;     
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all $transition-fast;
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-text-primary;
+  text-align: center;
+
+  // ✅ même hover que apt-timeline__item
+  &:hover {
+    background: rgba($color-primary, 0.05);
+    transform: translateY(-2px);
+    border-color: transparent;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// ===============================================
+// ICON - cohérent avec apt-timeline__icon
+// ===============================================
+.qa-item__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-sm;     // ✅ même radius que apt-timeline__icon
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+// ✅ Couleurs cohérentes avec le design system
+.qa-item__icon--blue   { background: rgba(59, 130, 246, 0.12); color: #3B82F6; }
+.qa-item__icon--purple { background: rgba(139, 92, 246, 0.12); color: #8B5CF6; }
+.qa-item__icon--orange { background: rgba(245, 158, 11, 0.12); color: #F59E0B; }
+.qa-item__icon--teal   { background: rgba(20, 184, 166, 0.12); color: #14B8A6; }
+
+// ===============================================
+// ANIMATION - même que apt-card
+// ===============================================
+.qa-card {
+  animation: qaSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes qaSlideIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.qa-item {
+  animation: qaFadeSlide 0.4s ease-out backwards;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) { animation-delay: #{$i * 0.08}s; }
+  }
+}
+
+@keyframes qaFadeSlide {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+// ===============================================
+// RESPONSIVE
+// ===============================================
+@media (max-width: 480px) {
+  .qa-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .qa-card__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .qa-item {
+    padding: 14px 10px;
+    font-size: 12px;
+  }
+
+  .qa-item__icon {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
+
+// ===============================================
+// DARK MODE
+// ===============================================
+@media (prefers-color-scheme: dark) {
+  .qa-card {
+    background: #1E293B;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .qa-item {
+    background: #334155;
+    border-color: rgba(255, 255, 255, 0.06);
+    color: #F1F5F9;
+
+    &:hover {
+      background: rgba($color-primary, 0.15);
+    }
+  }
+
+  .qa-item__icon--blue   { background: rgba(59, 130, 246, 0.2);  color: #93C5FD; }
+  .qa-item__icon--purple { background: rgba(139, 92, 246, 0.2);  color: #C4B5FD; }
+  .qa-item__icon--orange { background: rgba(245, 158, 11, 0.2);  color: #FCD34D; }
+  .qa-item__icon--teal   { background: rgba(20, 184, 166, 0.2);  color: #5EEAD4; }
+}

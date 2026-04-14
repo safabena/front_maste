@@ -1,0 +1,64 @@
+<div class="pending-requests">
+  <div class="pending-header">
+    <h2 class="pending-title">Pending Appointment Requests</h2>
+    <p class="pending-subtitle">Review and manage patient appointment requests</p>
+  </div>
+
+  @if (pendingAppointments.length === 0) {
+    <div class="empty-state">
+      <p>No pending requests</p>
+    </div>
+  } @else {
+    <div class="requests-list">
+      @for (appointment of pendingAppointments; track appointment.id) {
+        <div class="request-card" (click)="onAppointmentClick(appointment)">
+          <div class="request-card__content">
+            <div class="request-header">
+              <div>
+                <h3 class="patient-name">{{appointment.patientName}}</h3>
+                <p class="treatment-type">{{appointment.treatment}}</p>
+              </div>
+              <div class="request-badge">Pending</div>
+            </div>
+            
+            <div class="request-details">
+              <div class="detail-item">
+                <span class="detail-label">Date:</span>
+                <span>{{appointment.date | date:'MMM d, yyyy'}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Time:</span>
+                <span>{{appointment.time}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Staff:</span>
+                <span>{{appointment.staffMember}}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Duration:</span>
+                <span>{{appointment.duration}} min</span>
+              </div>
+            </div>
+            
+            @if (appointment.notes) {
+              <div class="request-notes">
+                <strong>Notes:</strong> {{appointment.notes}}
+              </div>
+            }
+          </div>
+          
+          <div class="request-actions">
+            <button class="action-btn action-btn--approve" (click)="onApprove(appointment.id, $event)">
+              <lucide-angular name="check-circle" [size]="18"></lucide-angular>
+              Approve
+            </button>
+            <button class="action-btn action-btn--reject" (click)="onReject(appointment.id, $event)">
+              <lucide-angular name="x-circle" [size]="18"></lucide-angular>
+              Reject
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

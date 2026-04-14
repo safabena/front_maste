@@ -1,0 +1,85 @@
+<div class="todays-overview">
+  <div class="date-card">
+    <h3 class="date-card__title">
+      <lucide-angular name="calendar" [size]="20"></lucide-angular>
+      Today's Overview
+    </h3>
+    <div class="date-card__date">{{formatDate()}}</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--blue">
+        <lucide-angular name="calendar" [size]="20"></lucide-angular>
+      </div>
+      <div>
+        <div class="stat-value">{{todayStats.total}}</div>
+        <div class="stat-label">Total Appointments</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--green">
+        <lucide-angular name="check-circle" [size]="20"></lucide-angular>
+      </div>
+      <div>
+        <div class="stat-value">{{todayStats.completed}}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--yellow">
+        <lucide-angular name="clock" [size]="20"></lucide-angular>
+      </div>
+      <div>
+        <div class="stat-value">{{todayStats.pending}}</div>
+        <div class="stat-label">Pending Check-ins</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--red">
+        <lucide-angular name="x-circle" [size]="20"></lucide-angular>
+      </div>
+      <div>
+        <div class="stat-value">{{todayStats.missed}}</div>
+        <div class="stat-label">No-shows</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="upcoming-card">
+    <h4 class="upcoming-card__title">
+      <lucide-angular name="alert-circle" [size]="16"></lucide-angular>
+      Next Appointments
+    </h4>
+    
+    @if (getUpcomingAppointments().length > 0) {
+      <div class="upcoming-list">
+        @for (appointment of getUpcomingAppointments(); track appointment.id) {
+          <div class="upcoming-item">
+            <div class="upcoming-dot"></div>
+            <div class="upcoming-info">
+              <div class="upcoming-name">{{appointment.patientName}}</div>
+              <div class="upcoming-details">{{appointment.time}} • {{appointment.treatment}}</div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-upcoming">
+        No upcoming appointments
+      </div>
+    }
+  </div>
+
+  <div class="quick-actions">
+    <h4 class="quick-actions__title">Quick Actions</h4>
+    <div class="actions-list">
+      <button class="action-link">View all appointments</button>
+      <button class="action-link">Add new patient</button>
+      <button class="action-link">Generate report</button>
+    </div>
+  </div>
+</div>

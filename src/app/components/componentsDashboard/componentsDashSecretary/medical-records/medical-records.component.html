@@ -1,0 +1,250 @@
+<div class="medical-records">
+  <!-- Header -->
+  <header class="records-header">
+    <div class="header-container">
+      <div>
+        <h1 class="header-title">Medical Records Management</h1>
+        <p class="header-subtitle">Organize and manage patient medical files</p>
+      </div>
+      <button class="btn-primary" (click)="openNewFolderModal()">
+        <lucide-angular name="folder-plus" [size]="16"></lucide-angular>
+        New Patient Folder
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+      <lucide-angular name="search" class="search-icon" [size]="18"></lucide-angular>
+      <input
+        type="text"
+        placeholder="Search by patient name or ID..."
+        [(ngModel)]="searchQuery"
+        class="search-input"
+      />
+    </div>
+  </header>
+
+  <div class="records-content">
+    <!-- Folders Sidebar -->
+    <div class="folders-sidebar">
+      <div class="folders-header">
+        <h2 class="folders-title">PATIENT FOLDERS ({{filteredFolders.length}})</h2>
+      </div>
+      <div class="folders-list">
+        @for (folder of filteredFolders; track folder.id) {
+          <div
+            class="folder-item"
+            [class.folder-item--active]="selectedFolderId === folder.id"
+            (click)="selectFolder(folder.id)"
+          >
+            @if (editingFolderId === folder.id) {
+              <div class="folder-edit" (click)="$event.stopPropagation()">
+                <input
+                  type="text"
+                  [(ngModel)]="editValue"
+                  class="folder-edit-input"
+                  autofocus
+                />
+                <button class="folder-edit-btn folder-edit-btn--confirm" (click)="confirmRenameFolder(folder.id)">
+                  <lucide-angular name="check" [size]="14"></lucide-angular>
+                </button>
+                <button class="folder-edit-btn folder-edit-btn--cancel" (click)="cancelRenameFolder()">
+                  <lucide-angular name="x" [size]="14"></lucide-angular>
+                </button>
+              </div>
+            } @else {
+              <div class="folder-content">
+                <div class="folder-info">
+                  <lucide-angular name="folder" class="folder-icon" [size]="18"></lucide-angular>
+                  <div>
+                    <p class="folder-name">{{folder.patientName}}</p>
+                    <p class="folder-id">{{folder.patientId}}</p>
+                  </div>
+                </div>
+                <div class="folder-actions">
+                  <button class="folder-action-btn" (click)="startRenameFolder(folder); $event.stopPropagation()">
+                    <lucide-angular name="edit-2" [size]="12"></lucide-angular>
+                  </button>
+                  <button class="folder-action-btn folder-action-btn--delete" (click)="deleteFolder(folder.id); $event.stopPropagation()">
+                    <lucide-angular name="trash-2" [size]="12"></lucide-angular>
+                  </button>
+                </div>
+              </div>
+              <div class="folder-stats">
+                <span>{{folder.files.length}} files</span>
+                <span>{{folder.dateCreated}}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Files Content -->
+    <div class="files-content">
+      @if (selectedFolder) {
+        <div class="files-container">
+          <!-- Folder Header -->
+          <div class="files-header">
+            <div>
+              <h2 class="files-title">{{selectedFolder.patientName}}</h2>
+              <p class="files-subtitle">{{selectedFolder.patientId}}</p>
+            </div>
+            <div class="files-actions">
+              @if (selectedFiles.size > 0) {
+                <button class="btn-success" (click)="exportSelectedFiles()">
+                  <lucide-angular name="download" [size]="16"></lucide-angular>
+                  Export Selected ({{selectedFiles.size}})
+                </button>
+              }
+              <button class="btn-primary" (click)="openNewFileModal()">
+                <lucide-angular name="file-plus" [size]="16"></lucide-angular>
+                Add File
+              </button>
+            </div>
+          </div>
+
+          <!-- Files Table -->
+          @if (selectedFolder.files.length > 0) {
+            <div class="table-container">
+              <table class="files-table">
+                <thead>
+                  <tr>
+                    <th class="checkbox-col">
+                      <input
+                        type="checkbox"
+                        [checked]="allFilesSelected"
+                        (change)="toggleAllFiles($event)"
+                      />
+                    </th>
+                    <th>File Name</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (file of selectedFolder.files; track file.id) {
+                    <tr>
+                      <td class="checkbox-col">
+                        <input
+                          type="checkbox"
+                          [checked]="selectedFiles.has(file.id)"
+                          (change)="toggleFileSelection(file.id)"
+                        />
+                      </td>
+                      <td>
+                        @if (editingFileId === file.id) {
+                          <div class="file-edit">
+                            <input
+                              type="text"
+                              [(ngModel)]="editValue"
+                              class="file-edit-input"
+                              autofocus
+                            />
+                            <button class="file-edit-btn file-edit-btn--confirm" (click)="confirmRenameFile(selectedFolder.id, file.id)">
+                              <lucide-angular name="check" [size]="14"></lucide-angular>
+                            </button>
+                            <button class="file-edit-btn file-edit-btn--cancel" (click)="cancelRenameFile()">
+                              <lucide-angular name="x" [size]="14"></lucide-angular>
+                            </button>
+                          </div>
+                        } @else {
+                          <div class="file-name">
+                            <lucide-angular [name]="getFileIcon(file.type)" class="file-icon" [size]="14"></lucide-angular>
+                            <span>{{file.name}}</span>
+                          </div>
+                        }
+                      </td>
+                      <td>{{file.type}}</td>
+                      <td>{{file.size}}</td>
+                      <td>{{file.date}}</td>
+                      <td>
+                        <div class="action-buttons">
+                          <button class="action-btn" (click)="downloadFile(file.name)" title="Download">
+                            <lucide-angular name="download" [size]="14"></lucide-angular>
+                          </button>
+                          <button class="action-btn" (click)="startRenameFile(file)" title="Rename">
+                            <lucide-angular name="edit-2" [size]="14"></lucide-angular>
+                          </button>
+                          <button class="action-btn action-btn--delete" (click)="deleteFile(selectedFolder.id, file.id)" title="Delete">
+                            <lucide-angular name="trash-2" [size]="14"></lucide-angular>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="empty-state">
+              <lucide-angular name="file-text" class="empty-icon" [size]="48"></lucide-angular>
+              <p class="empty-text">No files in this folder</p>
+              <button class="btn-primary" (click)="openNewFileModal()">Add First File</button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-selection">
+          <lucide-angular name="folder" class="empty-icon" [size]="64"></lucide-angular>
+          <p class="empty-text">Select a patient folder to view files</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- New Folder Modal -->
+  @if (showNewFolderModal) {
+    <div class="modal-overlay">
+      <div class="modal">
+        <h3 class="modal-title">Create New Patient Folder</h3>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Patient Name</label>
+            <input
+              type="text"
+              [(ngModel)]="newFolderName"
+              placeholder="Enter patient name"
+              class="form-input"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Patient ID</label>
+            <input
+              type="text"
+              [(ngModel)]="newFolderPatientId"
+              placeholder="e.g., PT-2024-004"
+              class="form-input"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" (click)="closeNewFolderModal()">Cancel</button>
+          <button class="btn-primary" (click)="createFolder()">Create Folder</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- New File Modal -->
+  @if (showNewFileModal) {
+    <div class="modal-overlay">
+      <div class="modal">
+        <h3 class="modal-title">Add New File</h3>
+        <div class="modal-body">
+          <div class="upload-area">
+            <lucide-angular name="upload" class="upload-icon" [size]="48"></lucide-angular>
+            <p class="upload-text">Click to upload or drag and drop</p>
+            <p class="upload-hint">PDF, DOC, JPG, PNG up to 10MB</p>
+            <button class="btn-primary" (click)="createFile()">Upload File</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" (click)="closeNewFileModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

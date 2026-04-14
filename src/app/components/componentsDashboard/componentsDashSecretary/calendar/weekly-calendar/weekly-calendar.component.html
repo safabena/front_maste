@@ -1,0 +1,50 @@
+<div class="weekly-calendar">
+  <div class="calendar-header">
+    <div class="calendar-nav">
+      <h2 class="calendar-title">Weekly Calendar</h2>
+      <span class="calendar-range">{{formatWeekRange()}}</span>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn" (click)="navigateWeek('prev')">
+        <lucide-angular name="chevron-left" [size]="20"></lucide-angular>
+      </button>
+      <button class="nav-btn" (click)="navigateWeek('next')">
+        <lucide-angular name="chevron-right" [size]="20"></lucide-angular>
+      </button>
+    </div>
+  </div>
+
+  <div class="calendar-grid-container">
+    <div class="calendar-grid">
+      <!-- Day Headers -->
+      <div class="grid-row header-row">
+        <div class="time-column"></div>
+        @for (date of weekDates; track $index) {
+          <div class="day-column">
+            <div class="day-name">{{weekDays[$index]}}</div>
+            <div class="day-date">{{formatDayHeader(date, weekDays[$index])}}</div>
+          </div>
+        }
+      </div>
+
+      <!-- Time Slots -->
+      @for (timeSlot of timeSlots; track $index) {
+        <div class="grid-row">
+          <div class="time-column">
+            <span class="time-label">{{timeSlot}}</span>
+          </div>
+          @for (date of weekDates; track $index) {
+            <div class="appointments-column">
+              @for (appointment of getAppointmentsForDateAndTime(date, timeSlot); track appointment.id) {
+                <app-appointment-card 
+                  [appointment]="appointment"
+                  (click)="onAppointmentClick(appointment)">
+                </app-appointment-card>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

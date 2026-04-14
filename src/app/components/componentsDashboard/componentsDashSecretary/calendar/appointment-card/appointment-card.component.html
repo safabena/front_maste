@@ -1,0 +1,16 @@
+<div class="appointment-card appointment-card--{{getStatusColor()}}" (click)="onClick()">
+  <div class="appointment-card__header">
+    <div class="appointment-card__patient">
+      <div class="appointment-card__dot {{getStatusDot()}}"></div>
+      <span class="appointment-card__name">{{appointment.patientName}}</span>
+    </div>
+    <span class="appointment-card__time">{{appointment.time}}</span>
+  </div>
+  
+  <div class="appointment-card__treatment">{{appointment.treatment}}</div>
+  
+  <div class="appointment-card__duration">
+    <lucide-angular name="clock" [size]="12"></lucide-angular>
+    <span>{{appointment.duration}} min</span>
+  </div>
+</div>

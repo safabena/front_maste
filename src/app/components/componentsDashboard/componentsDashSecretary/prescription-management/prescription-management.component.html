@@ -1,0 +1,344 @@
+<div class="prescription-management">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div>
+        <h1>Prescription Management</h1>
+        <p class="doctor-info">{{doctor.name}} - {{doctor.specialty}}</p>
+      </div>
+      <button class="btn-primary" (click)="exportAllPrescriptions()">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+        Export All Prescriptions
+      </button>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="search-filter">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search by patient name or ID..."
+          [(ngModel)]="searchQuery"
+          class="search-input"
+        />
+      </div>
+      <select [(ngModel)]="filterStatus" class="filter-select">
+        <option value="all">All Status</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="expired">Expired</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <!-- Patients List -->
+    <div class="patients-sidebar">
+      <div class="patients-container">
+        <h2 class="section-title">PATIENTS ({{filteredPatients.length}})</h2>
+        <div class="patients-list">
+          @for (patient of filteredPatients; track patient.id) {
+            @if (filterStatus === 'all' || getFilteredPrescriptions(patient).length > 0) {
+              <div
+                class="patient-card"
+                [class.selected]="selectedPatient?.id === patient.id"
+                (click)="selectPatient(patient)"
+              >
+                <div class="patient-card-content">
+                  <div class="patient-avatar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                  </div>
+                  <div class="patient-info">
+                    <h3 class="patient-name">{{patient.name}}</h3>
+                    <p class="patient-id">{{patient.id}}</p>
+                    <div class="patient-meta">
+                      <span>{{patient.age}}y, {{patient.gender}}</span>
+                      <span>•</span>
+                      <span>{{patient.prescriptions.length}} Rx</span>
+                    </div>
+                    @if (getActivePrescriptionsCount(patient) > 0) {
+                      <div class="active-badge">
+                        {{getActivePrescriptionsCount(patient)}} Active
+                      </div>
+                    }
+                  </div>
+                  <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m9 18 6-6-6-6"/>
+                  </svg>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Prescriptions List -->
+    <div class="prescriptions-area">
+      @if (selectedPatient) {
+        <div class="prescriptions-content">
+          <!-- Patient Header -->
+          <div class="patient-header">
+            <div class="patient-header-info">
+              <div>
+                <h2>{{selectedPatient.name}}</h2>
+                <p class="patient-id-text">{{selectedPatient.id}}</p>
+              </div>
+              <div class="patient-age">
+                {{selectedPatient.age}} years, {{selectedPatient.gender}}
+              </div>
+            </div>
+            <div class="patient-contact">
+              <div class="contact-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>{{selectedPatient.phone}}</span>
+              </div>
+              <div class="contact-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>{{selectedPatient.email}}</span>
+              </div>
+              <div class="contact-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>{{selectedPatient.address}}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prescriptions -->
+          <h3 class="prescriptions-title">
+            Prescriptions ({{selectedPatient.prescriptions.length}})
+          </h3>
+          <div class="prescriptions-list">
+            @for (prescription of getFilteredPrescriptions(selectedPatient); track prescription.id) {
+              <div
+                class="prescription-card"
+                [class.selected]="selectedPrescription?.id === prescription.id"
+                (click)="selectPrescription(prescription)"
+              >
+                <div class="prescription-header">
+                  <div class="prescription-header-left">
+                    <div class="prescription-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h4>{{prescription.id}}</h4>
+                      <p class="diagnosis">{{prescription.diagnosis}}</p>
+                    </div>
+                  </div>
+                  <span class="status-badge" [class]="getStatusClass(prescription.status)">
+                    {{getStatusText(prescription.status)}}
+                  </span>
+                </div>
+
+                <div class="prescription-meta">
+                  <div class="meta-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6"/>
+                      <line x1="8" y1="2" x2="8" y2="6"/>
+                      <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>{{prescription.date}}</span>
+                  </div>
+                  <div class="meta-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 12v8H4v-8M12 2v8M8 6l4-4 4 4"/>
+                    </svg>
+                    <span>{{prescription.medications.length}} medication(s)</span>
+                  </div>
+                  <div class="meta-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>{{prescription.refills}} refills</span>
+                  </div>
+                </div>
+
+                <div class="prescription-actions">
+                  <button class="btn-view" (click)="selectPrescription(prescription); $event.stopPropagation()">
+                    View Details
+                  </button>
+                  <button class="btn-secondary" (click)="printPrescription(prescription, selectedPatient); $event.stopPropagation()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                      <path d="M6 14h12v8H6z"/>
+                    </svg>
+                    Print
+                  </button>
+                  <button class="btn-secondary" (click)="exportPrescription(prescription, selectedPatient); $event.stopPropagation()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    Export
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <svg class="empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <p>Select a patient to view prescriptions</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Prescription Details Modal -->
+  @if (selectedPrescription && selectedPatient) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Prescription Details</h3>
+          <button class="modal-close" (click)="closeModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Doctor Info -->
+          <div class="info-section">
+            <h4>Prescribing Physician</h4>
+            <p class="doctor-name">{{doctor.name}}</p>
+            <p class="doctor-detail">{{doctor.specialty}}</p>
+            <p class="doctor-detail">License: {{doctor.license}}</p>
+          </div>
+
+          <!-- Patient Info -->
+          <div class="info-section">
+            <h4>Patient Information</h4>
+            <div class="info-grid">
+              <div>
+                <p class="info-label">Name</p>
+                <p class="info-value">{{selectedPatient.name}}</p>
+              </div>
+              <div>
+                <p class="info-label">Patient ID</p>
+                <p class="info-value">{{selectedPatient.id}}</p>
+              </div>
+              <div>
+                <p class="info-label">Age / Gender</p>
+                <p class="info-value">{{selectedPatient.age}} years, {{selectedPatient.gender}}</p>
+              </div>
+              <div>
+                <p class="info-label">Phone</p>
+                <p class="info-value">{{selectedPatient.phone}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prescription Info -->
+          <div class="info-section">
+            <h4>Prescription Information</h4>
+            <div class="info-grid">
+              <div>
+                <p class="info-label">Prescription ID</p>
+                <p class="info-value">{{selectedPrescription.id}}</p>
+              </div>
+              <div>
+                <p class="info-label">Date Issued</p>
+                <p class="info-value">{{selectedPrescription.date}}</p>
+              </div>
+              <div>
+                <p class="info-label">Diagnosis</p>
+                <p class="info-value">{{selectedPrescription.diagnosis}}</p>
+              </div>
+              <div>
+                <p class="info-label">Status</p>
+                <p class="info-value capitalize">{{getStatusText(selectedPrescription.status)}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medications -->
+          <div class="info-section">
+            <h4>Medications Prescribed</h4>
+            <div class="medications-list">
+              @for (med of selectedPrescription.medications; track med.name) {
+                <div class="medication-card">
+                  <div class="medication-header">
+                    <div class="medication-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 12v8H4v-8M12 2v8M8 6l4-4 4 4"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h5>{{med.name}}</h5>
+                      <p class="dosage">{{med.dosage}}</p>
+                    </div>
+                  </div>
+                  <div class="medication-details">
+                    <div>
+                      <p class="info-label">Frequency</p>
+                      <p class="info-value">{{med.frequency}}</p>
+                    </div>
+                    <div>
+                      <p class="info-label">Duration</p>
+                      <p class="info-value">{{med.duration}}</p>
+                    </div>
+                    <div class="full-width">
+                      <p class="info-label">Instructions</p>
+                      <p class="info-value">{{med.instructions}}</p>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Additional Notes -->
+          <div class="info-section">
+            <h4>Additional Notes</h4>
+            <p class="notes-text">{{selectedPrescription.notes}}</p>
+            <p class="refills-text">Refills authorized: {{selectedPrescription.refills}}</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="modal-actions">
+            <button class="btn-primary-full" (click)="printPrescription(selectedPrescription, selectedPatient)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <path d="M6 14h12v8H6z"/>
+              </svg>
+              Print Prescription
+            </button>
+            <button class="btn-secondary-full" (click)="exportPrescription(selectedPrescription, selectedPatient)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              Export as JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

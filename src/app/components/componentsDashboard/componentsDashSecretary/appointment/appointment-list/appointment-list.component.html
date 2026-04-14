@@ -1,0 +1,48 @@
+<div *ngIf="appointments.length === 0; else appointmentsList" class="empty-state">
+  <div class="empty-icon">📅</div>
+  <p>Aucun rendez-vous trouvé</p>
+</div>
+
+<ng-template #appointmentsList>
+  <div class="appointments-grid">
+    <div *ngFor="let appointment of appointments" class="appointment-card">
+      <div class="card-header">
+        <div class="patient-info">
+          <h3 class="patient-name">{{ appointment.patientName }}</h3>
+          <span class="badge" [class.bg-green]="appointment.type === 'confirme'"
+                                [class.bg-red]="appointment.type === 'annule'"
+                                [class.bg-yellow]="appointment.type === 'en-attente'">
+            {{ getTypeLabel(appointment.type) }}
+          </span>
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" (click)="edit.emit(appointment)" title="Modifier">
+            ✏️
+          </button>
+          <button class="icon-btn delete-btn" (click)="delete.emit(appointment.id)" title="Supprimer">
+            🗑️
+          </button>
+        </div>
+      </div>
+
+      <div class="card-details">
+        <div class="detail-item">
+          <span class="detail-icon">📅</span>
+          <span>{{ appointment.date }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">⏰</span>
+          <span>{{ appointment.time }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">📞</span>
+          <span>{{ appointment.phone }}</span>
+        </div>
+      </div>
+
+      <div class="card-reason">
+        <strong>Motif:</strong> {{ appointment.reason }}
+      </div>
+    </div>
+  </div>
+</ng-template>

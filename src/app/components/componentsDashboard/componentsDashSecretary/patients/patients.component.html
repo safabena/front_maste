@@ -1,0 +1,126 @@
+<div class="patient-management">
+  <!-- HEADER -->
+  <div class="header-container">
+    <div class="header-text">
+      <h1 class="header-title">Patient Management</h1>
+      <p class="header-subtitle">Manage patient information and follow-up</p>
+    </div>
+    <button class="add-button" (click)="showAdd = true">
+      Add Patient
+    </button>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="toolbar">
+    <div class="search-container">
+      <lucide-icon [name]="Search" class="search-icon" [size]="16"></lucide-icon>
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Search for a patient..." 
+        [(ngModel)]="searchTerm" 
+      />
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Phone</th>
+          <th>Chronic Disease</th>
+          <th>Last Visit</th>
+          <th>Next Appointment</th>
+          <th>Risk Level</th>
+          <th>Blood Type</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="filteredPatients.length === 0">
+          <td colspan="9" class="empty-state">
+            No patients found
+          </td>
+        </tr>
+        <tr *ngFor="let patient of filteredPatients">
+          <td>{{ patient.name }}</td>
+          <td>{{ patient.age }} </td>
+          <td>{{ patient.phone }}</td>
+          <td>{{ patient.chronicDisease }}</td>
+          <td>{{ formatDate(patient.lastVisit) }}</td>
+          <td>{{ formatDate(patient.nextAppointment) }}</td>
+          <td>
+            <span class="risk-badge" [ngClass]="getRiskClass(patient.risk)">
+              {{ patient.risk }}
+            </span>
+          </td>
+          <td>
+           <span class="blood-type" [class.blood-type-a-positive]="patient.bloodType === 'A+'" 
+            [class.blood-type-a-negative]="patient.bloodType === 'A-'"
+            [class.blood-type-b-positive]="patient.bloodType === 'B+'"
+            [class.blood-type-b-negative]="patient.bloodType === 'B-'"
+            [class.blood-type-ab-positive]="patient.bloodType === 'AB+'"
+            [class.blood-type-ab-negative]="patient.bloodType === 'AB-'"
+            [class.blood-type-o-positive]="patient.bloodType === 'O+'"
+            [class.blood-type-o-negative]="patient.bloodType === 'O-'">
+        {{ patient.bloodType }}
+          </span>
+          
+
+          </td>
+         <td class="actions">
+           <button class="action-btn action-btn--view" (click)="selectedPatient = patient; showView = true" title="View">
+             <lucide-icon [name]="Eye" class="icon-xs" [size]="16"></lucide-icon>
+           </button>
+           <button class="action-btn action-btn--edit" (click)="selectedPatient = patient; showEdit = true" title="Edit">
+               <lucide-icon [name]="Edit" class="icon-xs" [size]="16"></lucide-icon>
+           </button>
+           <button class="action-btn action-btn--delete" (click)="selectedPatient = patient; showDelete = true" title="Delete">
+           <lucide-icon [name]="Trash2" class="icon-xs" [size]="16"></lucide-icon>
+          </button>
+        </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ADD MODAL -->
+  <div class="modal" *ngIf="showAdd">
+    <app-patient-form 
+      (submitForm)="addPatient($event)" 
+      (cancel)="showAdd=false">
+    </app-patient-form>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div class="modal" *ngIf="showEdit">
+    <app-patient-form 
+      [initialData]="selectedPatient!" 
+      (submitForm)="editPatient($event)" 
+      (cancel)="showEdit=false">
+    </app-patient-form>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal" *ngIf="showView">
+    <app-patient-details 
+      [patient]="selectedPatient!" 
+      (close)="showView=false" 
+      (edit)="showEdit=true; showView=false">
+    </app-patient-details>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="modal" *ngIf="showDelete">
+    <div class="confirm">
+      <p>Are you sure you want to delete <strong>{{ selectedPatient?.name }}</strong>?</p>
+      <div class="confirm-buttons">
+        <button class="btn-delete" (click)="deletePatient()">Yes, delete</button>
+        <button class="btn-cancel" (click)="showDelete=false">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

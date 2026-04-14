@@ -1,0 +1,78 @@
+
+<form (ngSubmit)="onSubmit()" class="form">
+
+  <div class="grid">
+
+    <!-- Full Name -->
+    <div class="field">
+      <label>Full Name *</label>
+      <input type="text" [(ngModel)]="formData.name" name="name" required />
+    </div>
+
+    <!-- Age -->
+    <div class="field">
+      <label>Age *</label>
+      <input type="number" [(ngModel)]="formData.age" name="age" min="0" max="150" required />
+    </div>
+
+    <!-- Phone -->
+    <div class="field">
+      <label>Phone *</label>
+      <input type="tel" [(ngModel)]="formData.phone" name="phone" required />
+    </div>
+
+    <!-- Blood Type -->
+    <div class="field">
+      <label>Blood Type *</label>
+      <select [(ngModel)]="formData.bloodType" name="bloodType">
+        <option value="">Select</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+    </div>
+
+    <!-- Chronic Disease -->
+    <div class="field full">
+      <label>Chronic Disease</label>
+      <input type="text" [(ngModel)]="formData.chronicDisease" name="chronicDisease" />
+    </div>
+
+    <!-- Last Visit -->
+    <div class="field">
+      <label>Last Visit *</label>
+      <input type="date" [(ngModel)]="formData.lastVisit" name="lastVisit" required />
+    </div>
+
+    <!-- Next Appointment -->
+    <div class="field">
+      <label>Next Appointment *</label>
+      <input type="date" [(ngModel)]="formData.nextAppointment" name="nextAppointment" required />
+    </div>
+
+    <!-- Risk Level -->
+    <div class="field">
+      <label>Risk Level *</label>
+      <select [(ngModel)]="formData.risk" name="risk">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Buttons -->
+  <div class="actions">
+    <button type="button" class="btn-outline" (click)="onCancel()">Cancel</button>
+    <button type="submit" class="btn-primary">
+      {{ initialData ? 'Update' : 'Add' }}
+    </button>
+  </div>
+
+</form>

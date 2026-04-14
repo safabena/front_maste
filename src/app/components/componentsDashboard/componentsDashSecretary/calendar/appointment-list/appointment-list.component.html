@@ -1,0 +1,112 @@
+<div class="appointment-list-container">
+  <!-- Header with Print Button -->
+  <div class="list-header">
+    <h2>Appointment List</h2>
+    <button class="print-btn" (click)="printList()">
+      Print
+    </button>
+  </div>
+  
+  <!-- Filters Bar -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <span class="search-icon"></span>
+      <input 
+        type="text" 
+        placeholder="Search by patient, treatment, phone or staff..." 
+        [value]="searchTerm"
+        (input)="onSearch($event)"
+      />
+    </div>
+    
+    <div class="filter-group">
+      <select [value]="selectedStatusFilter" (change)="onStatusFilterChange($event)">
+        <option *ngFor="let option of statusOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      
+      <select [value]="selectedDateFilter" (change)="onDateFilterChange($event)">
+        <option *ngFor="let option of dateOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      
+      <select [value]="sortBy" (change)="onSortChange($event)">
+        <option value="date">Sort by Date</option>
+        <option value="time">Sort by Time</option>
+        <option value="patientName">Sort by Patient</option>
+        <option value="status">Sort by Status</option>
+      </select>
+      
+      <button class="sort-order-btn" (click)="toggleSortOrder()">
+        {{ sortOrder === 'asc' ? '↑' : '↓' }}
+      </button>
+    </div>
+  </div>
+  
+  <!-- Results Count -->
+  <div class="results-count">
+    Found {{ filteredAppointments.length }} appointment(s)
+  </div>
+  
+  <!-- Printable Area -->
+  <div id="appointment-list-print">
+    <div class="table-container">
+      <table class="appointments-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Patient Name</th>
+            <th>Treatment</th>
+            <th>Duration</th>
+            
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let appointment of paginatedAppointments" (click)="onAppointmentClick(appointment)">
+            <td class="date-cell">{{ appointment.date | date:'MMM d, yyyy' }}</td>
+            <td class="time-cell">{{ appointment.time }}</td>
+            <td class="patient-cell">
+              <div class="patient-info">
+                <div class="patient-avatar-small">
+                  {{ appointment.patientName.charAt(0) }}
+                </div>
+                <span>{{ appointment.patientName }}</span>
+              </div>
+            </td>
+            <td>{{ appointment.treatment }}</td>
+            <td>{{ appointment.duration }} min</td>
+            
+            <td>
+              <span class="status-badge" [class]="getStatusBadgeClass(appointment.status)">
+                {{ appointment.status }}
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="paginatedAppointments.length === 0">
+            <td colspan="7" class="empty-row">
+              <div class="empty-state">
+                <p>No appointments found</p>
+                <span>Try adjusting your filters</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="page-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+      ← Previous
+    </button>
+    <span class="page-info">Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+      Next →
+    </button>
+  </div>
+</div>

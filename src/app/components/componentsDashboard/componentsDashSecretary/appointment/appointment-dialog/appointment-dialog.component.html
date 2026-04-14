@@ -1,0 +1,112 @@
+<div class="dialog-overlay" *ngIf="isVisible" (click)="close()">
+  <div class="dialog-container" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <h3 class="dialog-title">{{ getTitle() }}</h3>
+      <button type="button" class="dialog-close" (click)="close()">✕</button>
+    </div>
+
+    <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+      <div class="dialog-body">
+        <div class="form-group">
+          <label for="patientName">Nom complet du patient</label>
+          <input
+            type="text"
+            id="patientName"
+            formControlName="patientName"
+            class="form-control"
+            placeholder="Ex: Jean Dupont"
+            [class.is-invalid]="appointmentForm.get('patientName')?.invalid && appointmentForm.get('patientName')?.touched"
+          />
+          <div class="invalid-feedback" *ngIf="appointmentForm.get('patientName')?.invalid && appointmentForm.get('patientName')?.touched">
+            Le nom est requis (minimum 2 caractères)
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input
+              type="date"
+              id="date"
+              formControlName="date"
+              class="form-control"
+              [class.is-invalid]="appointmentForm.get('date')?.invalid && appointmentForm.get('date')?.touched"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="time">Heure</label>
+            <input
+              type="time"
+              id="time"
+              formControlName="time"
+              class="form-control"
+              [class.is-invalid]="appointmentForm.get('time')?.invalid && appointmentForm.get('time')?.touched"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Téléphone</label>
+          <input
+            type="tel"
+            id="phone"
+            formControlName="phone"
+            class="form-control"
+            placeholder="01 23 45 67 89"
+            [class.is-invalid]="appointmentForm.get('phone')?.invalid && appointmentForm.get('phone')?.touched"
+          />
+          <div class="invalid-feedback" *ngIf="appointmentForm.get('phone')?.invalid && appointmentForm.get('phone')?.touched">
+            Numéro de téléphone valide requis
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email (optionnel)</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            placeholder="patient@exemple.com"
+            [class.is-invalid]="appointmentForm.get('email')?.invalid && appointmentForm.get('email')?.touched"
+          />
+          <div class="invalid-feedback" *ngIf="appointmentForm.get('email')?.invalid && appointmentForm.get('email')?.touched">
+            Email invalide
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Statut</label>
+          <select id="type" formControlName="type" class="form-control">
+            <option value="pending">En attente</option>
+            <option value="confirmed">Confirmé</option>
+            <option value="cancelled">Annulé</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Motif de consultation</label>
+          <textarea
+            id="reason"
+            formControlName="reason"
+            rows="3"
+            class="form-control"
+            placeholder="Décrivez le motif de la consultation..."
+            [class.is-invalid]="appointmentForm.get('reason')?.invalid && appointmentForm.get('reason')?.touched"
+          ></textarea>
+          <div class="invalid-feedback" *ngIf="appointmentForm.get('reason')?.invalid && appointmentForm.get('reason')?.touched">
+            Le motif est requis (minimum 3 caractères)
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" (click)="close()">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="appointmentForm.invalid">
+          {{ appointment ? 'Mettre à jour' : 'Ajouter le rendez-vous' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,243 @@
+<div class="doctor-overview">
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div>
+        <h2 class="doctor-overview__title mb-1">Gestion des rendez-vous</h2>
+        <p class="text-muted m-0">Gérez tous les rendez-vous de votre cabinet</p>
+      </div>
+      <button class="btn btn-primary doctor-touch-target" (click)="openAddDialog()">
+        <i class="fas fa-plus me-2"></i>Nouveau rendez-vous
+      </button>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="doctor-overview__stat-row mb-4">
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3 doctor-overview__stat-col">
+          <div class="doctor-stat-card bg-white p-3 h-100 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-muted mb-1 fs-13">Total rendez-vous</p>
+                <h3 class="mb-0 doctor-stat-card__value">{{ getStatistics().total }}</h3>
+              </div>
+              <div class="doctor-stat-icon-wrap doctor-stat-icon-wrap--blue rounded-circle">
+                <i class="fas fa-calendar-check doctor-stat-icon doctor-stat-icon--blue"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 doctor-overview__stat-col">
+          <div class="doctor-stat-card bg-white p-3 h-100 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-muted mb-1 fs-13">Confirmés</p>
+                <h3 class="mb-0 text-success doctor-stat-card__value">{{ getStatistics().confirme }}</h3>
+              </div>
+              <div class="doctor-stat-icon-wrap doctor-stat-icon-wrap--teal rounded-circle">
+                <i class="fas fa-check-circle doctor-stat-icon doctor-stat-icon--teal"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 doctor-overview__stat-col">
+          <div class="doctor-stat-card bg-white p-3 h-100 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-muted mb-1 fs-13">En attente</p>
+                <h3 class="mb-0 text-warning doctor-stat-card__value">{{ getStatistics().enAttente }}</h3>
+              </div>
+              <div class="doctor-stat-icon-wrap doctor-stat-icon-wrap--amber rounded-circle">
+                <i class="fas fa-clock doctor-stat-icon doctor-stat-icon--amber"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 doctor-overview__stat-col">
+          <div class="doctor-stat-card bg-white p-3 h-100 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <p class="text-muted mb-1 fs-13">Annulés</p>
+                <h3 class="mb-0 text-danger doctor-stat-card__value">{{ getStatistics().annule }}</h3>
+              </div>
+              <div class="doctor-stat-icon-wrap doctor-stat-icon-wrap--violet rounded-circle">
+                <i class="fas fa-times-circle doctor-stat-icon doctor-stat-icon--violet"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters and Actions -->
+    <div class="doctor-panel-card bg-white p-3 mb-4 shadow-sm">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5">
+          <div class="position-relative">
+            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted" style="font-size: 0.875rem;"></i>
+            <input
+              type="text"
+              class="form-control ps-5"
+              placeholder="Rechercher par nom, téléphone ou motif..."
+              [(ngModel)]="searchTerm"
+              (ngModelChange)="onSearchChange($event)"
+            />
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="d-flex gap-2">
+            <i class="fas fa-filter align-self-center text-muted"></i>
+            <div class="btn-group w-100" role="group">
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-primary]="filterType === 'all'"
+                [class.btn-outline-secondary]="filterType !== 'all'"
+                (click)="onFilterChange('all')"
+              >
+                Tous
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-success]="filterType === 'confirme'"
+                [class.btn-outline-secondary]="filterType !== 'confirme'"
+                (click)="onFilterChange('confirme')"
+              >
+                Confirmés
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-warning]="filterType === 'en-attente'"
+                [class.btn-outline-secondary]="filterType !== 'en-attente'"
+                (click)="onFilterChange('en-attente')"
+              >
+                En attente
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-danger]="filterType === 'annule'"
+                [class.btn-outline-secondary]="filterType !== 'annule'"
+                (click)="onFilterChange('annule')"
+              >
+                Annulés
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <button class="btn btn-outline-secondary w-100" (click)="printPage()">
+            <i class="fas fa-print me-2"></i>Imprimer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointment List -->
+    <div class="doctor-panel-card bg-white shadow-sm">
+      <div class="doctor-agenda-list">
+        <!-- Header -->
+        <div class="doctor-agenda-row d-none d-lg-flex border-bottom p-3 bg-light">
+          <div class="col-lg-2 fw-semibold">Patient</div>
+          <div class="col-lg-2 fw-semibold">Date & Heure</div>
+          <div class="col-lg-3 fw-semibold">Motif</div>
+          <div class="col-lg-2 fw-semibold">Contact</div>
+          <div class="col-lg-1 fw-semibold">Statut</div>
+          <div class="col-lg-2 fw-semibold text-end">Actions</div>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="filteredAppointments.length === 0" class="text-center py-5">
+          <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+          <p class="text-muted mb-0">Aucun rendez-vous trouvé</p>
+          <button class="btn btn-link mt-2" (click)="openAddDialog()">
+            <i class="fas fa-plus me-1"></i>Créer un rendez-vous
+          </button>
+        </div>
+
+        <!-- Appointment Rows -->
+        <div *ngFor="let appointment of filteredAppointments">
+          <div class="doctor-agenda-row p-3 border-bottom doctor-agenda-row--clickable" 
+               (click)="openEditDialog(appointment)"
+               tabindex="0">
+            <div class="row align-items-center g-3">
+              <!-- Patient Info -->
+              <div class="col-12 col-lg-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="doctor-avatar doctor-avatar--{{ getAvatarColor(appointment.patientName) }} rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                    {{ getAvatarInitials(appointment.patientName) }}
+                  </div>
+                  <div>
+                    <div class="doctor-agenda-patient-name fw-semibold">{{ appointment.patientName }}</div>
+                    <div class="fs-13 text-muted d-lg-none">Patient</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Date & Time -->
+              <div class="col-6 col-lg-2">
+                <div class="doctor-agenda-time">
+                  <div><i class="far fa-calendar-alt me-2 text-muted"></i>{{ appointment.date }}</div>
+                  <div class="mt-1"><i class="far fa-clock me-2 text-muted"></i>{{ appointment.time }}</div>
+                </div>
+              </div>
+
+              <!-- Reason -->
+              <div class="col-12 col-lg-3">
+                <div class="text-truncate" style="max-width: 100%;">
+                  <i class="fas fa-stethoscope me-2 text-muted"></i>
+                  {{ appointment.reason }}
+                </div>
+              </div>
+
+              <!-- Contact -->
+              <div class="col-6 col-lg-2">
+                <div><i class="fas fa-phone-alt me-2 text-muted"></i>{{ appointment.phone }}</div>
+                <div class="fs-13 text-muted" *ngIf="appointment.email">
+                  <i class="far fa-envelope me-2"></i>{{ appointment.email }}
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="col-6 col-lg-1">
+                <span class="doctor-badge {{ getBadgeClass(appointment.type) }}">
+                  {{ getBadgeText(appointment.type) }}
+                </span>
+              </div>
+
+              <!-- Actions -->
+              <div class="col-12 col-lg-2">
+                <div class="d-flex gap-2 justify-content-lg-end doctor-agenda-actions" (click)="$event.stopPropagation()">
+                  <button class="btn btn-sm btn-outline-primary doctor-touch-target" 
+                          (click)="openEditDialog(appointment)"
+                          title="Modifier">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger doctor-touch-target" 
+                          (click)="deleteAppointment(appointment.id)"
+                          title="Supprimer">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Appointment Dialog -->
+<app-appointment-dialog
+  [(open)]="dialogOpen"
+  [appointment]="editingAppointment"
+  (save)="saveAppointment($event)"
+></app-appointment-dialog>
